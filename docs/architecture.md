@@ -140,8 +140,8 @@ export { RateLimiter } from './src/worker/rate-limiter';
 
 ## Deployment
 
-- Cloudflare **Workers Builds** is connected to `PoratRoy/activity_wiz`, branch `main`.
-- Build command: `npm run cf:build`. Deploy command: `npm run deploy`, which runs `wrangler d1 migrations apply DB --remote && opennextjs-cloudflare deploy`. The D1 database `activitywiz` (`c31527e6-0a23-4229-a7ed-2872df3884e1`, region WEUR) exists, and migration `0000` is applied.
+- Cloudflare **Workers Builds** (Porat Dev account) is connected to `activitywizard/activitywiz`, branch `main`. Preview builds are off, since they would share the production D1.
+- Build command: `npm run cf:build`. Deploy command: `npm run deploy`, which runs `wrangler d1 migrations apply DB --remote && opennextjs-cloudflare deploy`. The D1 database `activitywiz` (`cf7270d3-0fcf-4ea7-bf5b-57432dc0717d`, in the Porat Dev account) exists, and migration `0000` is applied.
 - After changing `wrangler.jsonc`, run `npm run cf-typegen` to regenerate `cloudflare-env.d.ts`. It's committed so builds can typecheck.
 - One production environment. No previews or staging.
 - Before each push, run `npm run typecheck` and `npm run build` locally. There is no test suite.
