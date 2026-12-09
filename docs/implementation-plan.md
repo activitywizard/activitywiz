@@ -116,3 +116,14 @@ Each step ends with `npm run typecheck && npm run build`, then a commit and push
 - Migration `0011`: `public_activity.view_count` with an index on (`view_count`, `created_at`).
 - `ViewCounter` on the public activity page counts a view after it opens, once a day per browser per activity (no IP check; low stakes).
 - A fixed **הכי פופולרי** row first in `/library` (artwork `TopTen.webp`), opening `/library/top` with the top 10; also in the sitemap.
+
+## ☐ 19. Analytics and error logging
+Spec: `analytics.md`.
+- Analytics Engine binding `EVENTS`, server `track()` and `currentActor()`.
+- Server events: `generate` (every outcome), `guest_trial_start`, `sign_in` (new/returning), `draft_claim`, `library_copy`, `activity_delete`, `contact_send`, `message_feedback`, `email_error`, `server_error`.
+- `/api/event` and `trackClient()`: `copy`, `share`, `edit`, `client_error`; `ActionBar` gets a `surface` prop.
+- `error.tsx`, `global-error.tsx`, `instrumentation-client.ts`, `instrumentation.ts`.
+- Microsoft Clarity (not on `/admin`), tags and named events.
+- `/admin/stats` through the SQL API.
+- Terms update.
+- **Owner setup:** Clarity project ID; API token with Account Analytics Read as Secret `CF_ANALYTICS_TOKEN`.

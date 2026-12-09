@@ -34,7 +34,7 @@ export async function generateWithGemini({ systemInstruction, contents, schema }
 
   try {
     const res = await ai.models.generateContent({
-      model: env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+      model: env.GEMINI_MODEL || "gemini-3.1-flash-lite",
       contents,
       config: {
         systemInstruction,

@@ -18,7 +18,7 @@
 ## Model
 
 - `@google/genai` SDK, `models.generateContent`, not streamed.
-- The model comes from `GEMINI_MODEL`, currently `gemini-3.5-flash-lite`. Google no longer offers `gemini-2.5-flash-lite` to new users.
+- The model comes from `GEMINI_MODEL`, currently `gemini-3.1-flash-lite`. Google no longer offers `gemini-2.5-flash-lite` to new users.
 - `temperature: 0.9` (creative variety). `maxOutputTokens: 8000`, because a 90-minute activity in Hebrew JSON can pass 4000.
 - Thinking at its minimum (`thinkingLevel: MINIMAL`). The content prompt's hidden `plan` field does the planning, and thinking could double the cost.
 - `responseMimeType: 'application/json'` plus `responseJsonSchema`, which comes from the type's prompt builder.
