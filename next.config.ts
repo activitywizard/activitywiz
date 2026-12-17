@@ -54,6 +54,10 @@ const nextConfig: NextConfig = {
   // The dev badge sits on top of the "הפעולות שלי" tab in local development.
   devIndicators: false,
   poweredByHeader: false,
+  experimental: {
+    // `next dev` nudges coding agents (through AGENTS.md) about security upgrades only.
+    agentUpgrade: "security",
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
