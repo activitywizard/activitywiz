@@ -25,13 +25,18 @@ const ADSENSE = [
 // recordings to *.clarity.ms. Its tracking pixels (c.clarity.ms, c.bing.com) are covered by img-src https:.
 const CLARITY = ["https://www.clarity.ms", "https://*.clarity.ms"].join(" ");
 
+// Cloudflare Web Analytics: Cloudflare adds its script to our pages. It reports through our own domain
+// (/cdn-cgi/rum) or to cloudflareinsights.com.
+const CF_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
+const CF_ANALYTICS_REPORT = "https://cloudflareinsights.com";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} ${ADSENSE} ${CLARITY}`,
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} ${ADSENSE} ${CLARITY} ${CF_ANALYTICS_SCRIPT}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' ${ADSENSE} ${CLARITY}`,
+  `connect-src 'self' ${ADSENSE} ${CLARITY} ${CF_ANALYTICS_REPORT}`,
   `frame-src ${ADSENSE}`,
   "frame-ancestors 'none'",
   "object-src 'none'",
