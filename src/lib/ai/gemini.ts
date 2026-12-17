@@ -32,9 +32,13 @@ export async function generateWithGemini({ systemInstruction, contents, schema }
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), GENERATION_TIMEOUT_MS);
 
+  const model = env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+  // Gemini 2.5 takes a token budget (0 = off) and rejects thinkingLevel; 3.x takes a level.
+  const thinkingConfig = model.startsWith("gemini-2.") ? { thinkingBudget: 0 } : { thinkingLevel: ThinkingLevel.MINIMAL };
+
   try {
     const res = await ai.models.generateContent({
-      model: env.GEMINI_MODEL || "gemini-3.1-flash-lite",
+      model,
       contents,
       config: {
         systemInstruction,
@@ -42,7 +46,7 @@ export async function generateWithGemini({ systemInstruction, contents, schema }
         // A 90-minute activity in Hebrew JSON can pass 4000 tokens. Thinking stays minimal:
         // the prompt's hidden "plan" field does the planning, and thinking can double the cost.
         maxOutputTokens: 8000,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+        thinkingConfig,
         responseMimeType: "application/json",
         responseJsonSchema: schema,
         safetySettings: SAFETY,

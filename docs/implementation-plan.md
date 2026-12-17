@@ -56,7 +56,7 @@ Each step ends with `npm run typecheck && npm run build`, then a commit and push
 - `lib/markdown/fromAi.ts`.
 - The `generateActivity` action implementing every step in `ai.md`.
 - `/create/generating` with the loading animation, tips, the AI notice, and all outcome states (ok, refused, rate-limited, busy, error, trial expired).
-- **Owner setup:** set `GEMINI_API_KEY` (done). `GEMINI_MODEL` is `gemini-3.5-flash-lite` in `wrangler.jsonc`, because Google no longer offers `gemini-2.5-flash-lite` to new users.
+- **Owner setup:** set `GEMINI_API_KEY` (done). `GEMINI_MODEL` is `gemini-2.5-flash-lite` in `wrangler.jsonc`, the cheapest Flash-Lite. Google offers it only to projects that used the 2.5 models before.
 - The SDK's default 5 retries are disabled (`retryOptions.attempts: 1`) so each attempt is one call (R9).
 
 
